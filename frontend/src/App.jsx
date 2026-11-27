@@ -2,16 +2,16 @@ import "./App.css";
 import { getTrips } from "./clients/tripsClient";
 import { useState, useEffect } from "react";
 import TripCard from "./components/TripCard.jsx";
+import TripForm from "./components/TripForm.jsx";
 
 function App() {
     const [trips, setTrips] = useState([]);
+    const loadTrips = async () => {
+        const tripData = await getTrips();
+        setTrips(tripData);
+    };
     useEffect(() => {
-        const loadTrips = async () => {
-            const tripData = await getTrips();
-            setTrips(tripData);
-        };
-
-        loadTrips();
+        getTrips().then(setTrips);
     }, []);
     return (
         <>
@@ -40,6 +40,9 @@ function App() {
                             />
                         );
                     })}
+                </div>
+                <div className="new-trip-section">
+                    <TripForm onTripCreated={loadTrips} />
                 </div>
             </main>
         </>

@@ -1,0 +1,101 @@
+.new-trip-form {
+    margin-top: 2rem;
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.new-trip-form form,
+form.new-trip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.new-trip-form label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.new-trip-form input,
+.new-trip-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.new-trip-form input::placeholder,
+.new-trip-form textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.new-trip-form input:focus,
+.new-trip-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.1);
+}
+
+.new-trip-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.new-trip-form button {
+    align-self: flex-end;
+    margin-top: 1rem;
+    padding: 0.85rem 1.75rem;
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.15s;
+}
+
+.new-trip-form button:hover {
+    background: #99f6e4;
+}
+
+.new-trip-form button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+    .new-trip-form {
+        padding: 1.25rem;
+    }
+
+    .new-trip-form button {
+        width: 100%;
+    }
+}
+
+.new-trip-form-heading {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.new-trip-form {
+    margin-top: 0;
+}
