@@ -59,7 +59,6 @@ riverlog/
 │   ├── db.js
 │   └── server.js
 ├── frontend/
-│   ├── public/
 │   └── src/
 │       ├── clients/
 │       ├── components/
