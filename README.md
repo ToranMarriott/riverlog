@@ -5,7 +5,7 @@ RiverLog is a full-stack whitewater kayaking trip logging application that allow
 Built using the PERN stack (PostgreSQL, Express, React and Node.js), the project focuses on maintainable architecture, separation of concerns and automated testing.
 
 **Status:** In active development.
-<img width="2559" height="1316" alt="Screenshot 2026-11-30 at 09 31 31" src="https://github.com/user-attachments/assets/a349a3c1-88fd-4280-ba5e-7ddd8ec8f0f2" />
+<img width="2559" height="1316" alt="RiverLog application showing trip history and the new trip form" src="https://github.com/user-attachments/assets/a349a3c1-88fd-4280-ba5e-7ddd8ec8f0f2" />
 
 
 ## Features
