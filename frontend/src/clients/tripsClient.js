@@ -1,5 +1,7 @@
+const BASE_URL = import.meta.env.MODE === "test" ? "http://localhost:3002" : "http://localhost:3001"
+
 const getTrips = async () => {
-    const response = await fetch("http://localhost:3001/trips");
+    const response = await fetch(`${BASE_URL}/trips`);
     if (!response.ok) {
         throw new Error(`Server error: status ${response.status}`);
     }
@@ -15,7 +17,7 @@ const createTrip = async (newTrip) => {
     ) {
         throw new Error("Missing required trip fields");
     }
-    const response = await fetch("http://localhost:3001/trips", {
+    const response = await fetch(`${BASE_URL}/trips`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

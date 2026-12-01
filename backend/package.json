@@ -4,9 +4,9 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "jest --runInBand",
+        "test": "jest --runInBand --watch",
         "start": "node server.js",
-        "start:test": "NODE_ENV=test node server.js"
+        "dev": "node --watch server.js"
     },
     "keywords": [],
     "type": "commonjs",
