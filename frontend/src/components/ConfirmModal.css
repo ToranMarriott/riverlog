@@ -1,0 +1,106 @@
+.confirm-modal-card {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(420px, calc(100% - 2rem));
+    padding: 2rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.confirm-modal-card[open] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    animation: modal-enter 180ms ease-out;
+}
+
+.confirm-modal-card::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.confirm-modal-card > svg {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: content-box;
+    width: 24px;
+    height: 24px;
+    padding: 1rem;
+    background: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+    border-radius: 50%;
+    margin-bottom: 0.25rem;
+}
+
+.confirm-modal-title {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.confirm-modal-message {
+    grid-column: 1 / -1;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
+}
+
+.confirm-modal-confirm-btn,
+.confirm-modal-cancel-btn {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.confirm-modal-confirm-btn {
+    grid-column: 2;
+    grid-row: 4;
+    background: #dc2626;
+    color: white;
+    border: 1px solid transparent;
+}
+
+.confirm-modal-confirm-btn:hover {
+    background: #b91c1c;
+}
+
+.confirm-modal-cancel-btn {
+    grid-column: 1;
+    grid-row: 4;
+    background: var(--border);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.confirm-modal-cancel-btn:hover {
+    background: #374151;
+}
+
+@keyframes modal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-modal-card[open] {
+        animation: none;
+    }
+}

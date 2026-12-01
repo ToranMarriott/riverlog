@@ -1,27 +1,35 @@
 const express = require("express");
 const cors = require("cors");
-const { all, create } = require("./repositories/tripRepository");
+const { all, create, remove } = require("./repositories/tripRepository");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 app.get("/trips", async (req, res) => {
-    res.send(await all());
+  res.send(await all());
 });
 
 app.post("/trips", async (req, res) => {
-    const allowedGrades = [1, 2, 3, 4, 5, 6];
-    if (
-        !req.body.river_name ||
-        !allowedGrades.includes(Number(req.body.difficulty)) ||
-        !req.body.date
-    ) {
-        return res.status(400).send("Missing required fields");
-    }
-    res.status(201).send(await create(req.body));
+  const allowedGrades = [1, 2, 3, 4, 5, 6];
+  if (
+    !req.body.river_name ||
+    !allowedGrades.includes(Number(req.body.difficulty)) ||
+    !req.body.date
+  ) {
+    return res.status(400).send("Missing required fields");
+  }
+  res.status(201).send(await create(req.body));
 });
 
+app.delete("/trips/:id", async (req, res) => {
+  const result = await remove(req.params.id)
+  if (result === "Trip does not exist"){
+    return res.status(404).send("Trip does not exist")
+  }
+  res.send(result)
+})
+
 module.exports = {
-    app,
+  app,
 };

@@ -7,7 +7,6 @@ Built using the PERN stack (PostgreSQL, Express, React and Node.js), the project
 **Status:** In active development.
 <img width="2559" height="1316" alt="RiverLog application showing trip history and the new trip form" src="https://github.com/user-attachments/assets/a349a3c1-88fd-4280-ba5e-7ddd8ec8f0f2" />
 
-
 ## Features
 
 - View previously logged kayaking trips.
@@ -18,14 +17,14 @@ Built using the PERN stack (PostgreSQL, Express, React and Node.js), the project
 
 ## Tech Stack
 
-| Area | Technologies |
-|---|---|
-| Frontend | React, Vite, CSS |
-| Backend | Node.js, Express |
-| Database | PostgreSQL |
-| Backend testing | Jest, Supertest |
+| Area             | Technologies                  |
+| ---------------- | ----------------------------- |
+| Frontend         | React, Vite, CSS              |
+| Backend          | Node.js, Express              |
+| Database         | PostgreSQL                    |
+| Backend testing  | Jest, Supertest               |
 | Frontend testing | Vitest, React Testing Library |
-| Version control | Git, GitHub |
+| Version control  | Git, GitHub                   |
 
 ## Architecture
 
@@ -126,10 +125,10 @@ The application is available at `http://localhost:5173` by default.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/trips` | Retrieve all logged trips |
-| POST | `/trips` | Create a new trip |
+| Method | Endpoint | Description               |
+| ------ | -------- | ------------------------- |
+| GET    | `/trips` | Retrieve all logged trips |
+| POST   | `/trips` | Create a new trip         |
 
 Example request body for creating a trip:
 

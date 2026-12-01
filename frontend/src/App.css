@@ -1,75 +1,75 @@
 #root {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 .app-header {
-    background: #161e24;
-    border-bottom: 1px solid var(--border);
-    padding: 1.25rem 2rem;
+  background: #161e24;
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 2rem;
 }
 
 .header-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .brand {
-    font-size: 1.5rem;
-    font-weight: 750;
-    letter-spacing: -0.05em;
-    color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  color: var(--accent);
 }
 
 .main-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
 }
 
 .page-heading {
-    margin-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .page-heading h1 {
-    font-size: 2.25rem;
-    letter-spacing: -0.04em;
-    margin-bottom: 0.5rem;
+  font-size: 2.25rem;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
 }
 
 .page-heading p {
-    color: var(--text-secondary);
-    line-height: 1.6;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .section-heading {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
 }
 
 .trip-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
 }
 
 @media (max-width: 600px) {
-    .app-header {
-        padding: 1rem 1.25rem;
-    }
+  .app-header {
+    padding: 1rem 1.25rem;
+  }
 
-    .main-content {
-        padding: 2rem 1.25rem;
-    }
+  .main-content {
+    padding: 2rem 1.25rem;
+  }
 
-    .page-heading h1 {
-        font-size: 1.8rem;
-    }
+  .page-heading h1 {
+    font-size: 1.8rem;
+  }
 }
 
 .new-trip-section {
-    margin-top: 2.5rem;
+  margin-top: 2.5rem;
 }
