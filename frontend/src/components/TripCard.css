@@ -92,13 +92,49 @@
 }
 
 .favorite {
-  color: var(--text-secondary);
-  font-size: 1.5rem;
-  line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition:
+        color 150ms ease,
+        background 150ms ease,
+        transform 150ms ease,
+        filter 150ms ease;
+}
+
+.favorite:hover {
+    color: var(--favorite);
+    background: rgba(251, 191, 36, 0.08);
+    transform: scale(1.1);
 }
 
 .favorite.active {
-  color: var(--favorite);
+    color: var(--favorite);
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.3));
+}
+
+.favorite:active {
+    transform: scale(0.85);
+}
+
+.favorite:focus-visible {
+    outline: 2px solid var(--favorite);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .favorite {
+        transition: none;
+    }
 }
 
 .trip-card-footer {

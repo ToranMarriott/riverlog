@@ -18,17 +18,31 @@ const create = async (newTrip) => {
 };
 
 const remove = async (id) => {
-  const result = await pool.query(
-    `DELETE FROM trips WHERE id = $1;`, [id]
-  )
-  if (result.rowCount === 0){
-    return "Trip does not exist"
+  const result = await pool.query(`DELETE FROM trips WHERE id = $1;`, [id]);
+  if (result.rowCount === 0) {
+    return "Trip does not exist";
   }
-  return "Trip deleted successfully!"
+  return "Trip deleted successfully!";
+};
+
+const favorite = async (id, status) => {
+  const result = await pool.query(
+    `UPDATE trips SET favorited = $1 WHERE id = $2;`,
+    [status, id],
+  );
+  if (result.rowCount === 0) {
+    return "Trip does not exist";
+  }
+  if (status === true) {
+    return "Successfully favorited trip";
+  } else {
+    return "Successfully unfavorited trip";
+  }
 };
 
 module.exports = {
   all,
   create,
   remove,
+  favorite,
 };

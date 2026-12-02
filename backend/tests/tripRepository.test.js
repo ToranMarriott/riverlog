@@ -1,4 +1,9 @@
-const { all, create, remove } = require("../repositories/tripRepository");
+const {
+  all,
+  create,
+  remove,
+  favorite,
+} = require("../repositories/tripRepository");
 const { pool } = require("../db.js");
 const resetDb = require("./helpers/resetDb.js");
 
@@ -114,11 +119,107 @@ describe("tripRespository", () => {
       ]);
       expect(result).toEqual("Trip deleted successfully!");
     });
-  });
 
-  describe("remove()", () => {
     test("remove() returns a failed message having attempted to remove a trip with an id that doesn't exist", async () => {
       const result = await remove(4);
+      const trips = await all();
+      expect(trips).toEqual([
+        {
+          id: 1,
+          river_name: "Tryweryn",
+          difficulty: 4,
+          date: new Date("2026-11-21"),
+          notes: "Great water levels",
+          favorited: true,
+        },
+        {
+          id: 2,
+          river_name: "Dart",
+          difficulty: 3,
+          date: new Date("2026-11-14"),
+          notes: "Paddled the loop",
+          favorited: false,
+        },
+        {
+          id: 3,
+          river_name: "Wye",
+          difficulty: 2,
+          date: new Date("2026-11-07"),
+          notes: null,
+          favorited: false,
+        },
+      ]);
+      expect(result).toEqual("Trip does not exist");
+    });
+  });
+
+  describe("favorite()", () => {
+    test("favorite() sets favorited to true in the database and returns a confirmation message", async () => {
+      const result = await favorite(3, true);
+      expect(result).toEqual("Successfully favorited trip");
+      const trips = await all();
+      expect(trips).toEqual([
+        {
+          id: 1,
+          river_name: "Tryweryn",
+          difficulty: 4,
+          date: new Date("2026-11-21"),
+          notes: "Great water levels",
+          favorited: true,
+        },
+        {
+          id: 2,
+          river_name: "Dart",
+          difficulty: 3,
+          date: new Date("2026-11-14"),
+          notes: "Paddled the loop",
+          favorited: false,
+        },
+        {
+          id: 3,
+          river_name: "Wye",
+          difficulty: 2,
+          date: new Date("2026-11-07"),
+          notes: null,
+          favorited: true,
+        },
+      ]);
+    });
+
+    test("favorite() sets favorited to false in the database and returns a confirmation message", async () => {
+      const result = await favorite(1, false);
+      expect(result).toEqual("Successfully unfavorited trip");
+      const trips = await all();
+      expect(trips).toEqual([
+        {
+          id: 1,
+          river_name: "Tryweryn",
+          difficulty: 4,
+          date: new Date("2026-11-21"),
+          notes: "Great water levels",
+          favorited: false,
+        },
+        {
+          id: 2,
+          river_name: "Dart",
+          difficulty: 3,
+          date: new Date("2026-11-14"),
+          notes: "Paddled the loop",
+          favorited: false,
+        },
+        {
+          id: 3,
+          river_name: "Wye",
+          difficulty: 2,
+          date: new Date("2026-11-07"),
+          notes: null,
+          favorited: false,
+        },
+      ]);
+    });
+
+    test("favorite() returns a failed message having attempted to favorite a trip with an id that doesn't exist", async () => {
+      const result = await favorite(4, true);
       const trips = await all();
       expect(trips).toEqual([
         {

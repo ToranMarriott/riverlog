@@ -1,5 +1,5 @@
 import "./App.css";
-import { getTrips, deleteTrip } from "./clients/tripsClient";
+import { getTrips, deleteTrip, favoriteTrip } from "./clients/tripsClient";
 import { useState, useEffect } from "react";
 import TripCard from "./components/TripCard.jsx";
 import TripForm from "./components/TripForm.jsx";
@@ -13,6 +13,11 @@ function App() {
 
   const onDelete = async (id) => {
     await deleteTrip(id)
+    await loadTrips()
+  }
+
+  const toggleFavorite = async (id, newStatus) => {
+    await favoriteTrip(id, newStatus)
     await loadTrips()
   }
 
@@ -44,6 +49,7 @@ function App() {
                 notes={trip.notes}
                 favorited={trip.favorited}
                 onDelete={onDelete}
+                toggleFavorite={toggleFavorite}
               />
             );
           })}

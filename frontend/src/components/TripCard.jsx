@@ -7,8 +7,13 @@ import { useState } from "react";
 const TripCard = (props) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => {
-    setIsModalOpen(isModalOpen => !isModalOpen)
-  }
+    setIsModalOpen((isModalOpen) => !isModalOpen);
+  };
+
+  const favoriteBtn = () => {
+    const newStatus = !props.favorited
+    props.toggleFavorite(props.id, newStatus)
+  };
 
   return (
     <article className="trip-card">
@@ -23,9 +28,13 @@ const TripCard = (props) => {
             })}
           </p>
         </div>
-        <span className={props.favorited ? "favorite active" : "favorite"}>
+        <button
+          aria-label={`Favorite ${props.riverName} trip`}
+          onClick={favoriteBtn}
+          className={props.favorited ? "favorite active" : "favorite"}
+        >
           <FontAwesomeIcon icon={faStar} />
-        </span>
+        </button>
       </div>
       <p className="trip-notes">{props.notes ?? "No notes recorded"}</p>
       <div className="trip-card-footer">
@@ -40,12 +49,14 @@ const TripCard = (props) => {
           <FontAwesomeIcon icon={faTrash} />
         </button>
       </div>
-      {isModalOpen && <ConfirmModal 
-        title="Delete trip?"
-        message={`Are you sure you want to delete your ${props.riverName} trip? This cannot be undone.`}
-        onConfirm={() => props.onDelete(props.id)}
-        onCancel={toggleModal}
-      />}
+      {isModalOpen && (
+        <ConfirmModal
+          title="Delete trip?"
+          message={`Are you sure you want to delete your ${props.riverName} trip? This cannot be undone.`}
+          onConfirm={() => props.onDelete(props.id)}
+          onCancel={toggleModal}
+        />
+      )}
     </article>
   );
 };

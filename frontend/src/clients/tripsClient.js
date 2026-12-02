@@ -31,17 +31,32 @@ const createTrip = async (newTrip) => {
 };
 
 const deleteTrip = async (id) => {
-  if (!Number.isInteger(id)){
-    throw new Error("ID must be a number")
+  if (!Number.isInteger(id)) {
+    throw new Error("ID must be a number");
   }
   const response = await fetch(`${BASE_URL}/trips/${id}`, {
     method: "DELETE",
-  })
+  });
   if (!response.ok) {
     throw new Error(`Server error: status ${response.status}`);
   }
-  const data = await response.text()
-  return data
-}
+  const data = await response.text();
+  return data;
+};
 
-export { getTrips, createTrip, deleteTrip };
+const favoriteTrip = async (id, status) => {
+  const response = await fetch(`${BASE_URL}/trips/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ "favorited": status }),
+  });
+  if (!response.ok) {
+    throw new Error(`Server error: status ${response.status}`);
+  }
+  const data = await response.text();
+  return data;
+};
+
+export { getTrips, createTrip, deleteTrip, favoriteTrip };

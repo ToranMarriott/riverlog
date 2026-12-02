@@ -81,13 +81,9 @@ describe("App", () => {
     render(<App />);
     await screen.findByRole("heading", { name: "Tryweryn" });
     fireEvent.click(screen.getByLabelText("Delete Tryweryn trip"));
-    expect(
-      screen.getByRole("dialog")
-    ).toBeInTheDocument()
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(
-      screen.queryByRole("dialog")
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "Tryweryn" }),
     ).toBeInTheDocument();
@@ -97,5 +93,33 @@ describe("App", () => {
     expect(
       await screen.findByRole("heading", { name: "Wye" }),
     ).toBeInTheDocument();
+  });
+
+  test("the favorite icon updates className when clicked and represents the status visually", async () => {
+    render(<App />);
+    await screen.findByRole("heading", { name: "Dart" });
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Favorite Dart trip" }),
+      ).not.toHaveClass("active");
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Favorite Dart trip" }));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Favorite Dart trip" }),
+      ).toHaveClass("active");
+      expect(
+        screen.getByRole("button", { name: "Favorite Wye trip" }),
+      ).not.toHaveClass("active");
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Favorite Dart trip" }));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Favorite Dart trip" }),
+      ).not.toHaveClass("active");
+      expect(
+        screen.getByRole("button", { name: "Favorite Tryweryn trip" }),
+      ).toHaveClass("active");
+    });
   });
 });

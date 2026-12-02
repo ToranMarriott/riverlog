@@ -1,6 +1,11 @@
 const express = require("express");
 const cors = require("cors");
-const { all, create, remove } = require("./repositories/tripRepository");
+const {
+  all,
+  create,
+  remove,
+  favorite,
+} = require("./repositories/tripRepository");
 
 const app = express();
 app.use(express.json());
@@ -23,12 +28,26 @@ app.post("/trips", async (req, res) => {
 });
 
 app.delete("/trips/:id", async (req, res) => {
-  const result = await remove(req.params.id)
-  if (result === "Trip does not exist"){
-    return res.status(404).send("Trip does not exist")
+  const result = await remove(req.params.id);
+  if (result === "Trip does not exist") {
+    res.status(404);
   }
-  res.send(result)
-})
+  res.send(result);
+});
+
+app.patch("/trips/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(400).send("Trip id must be a number");
+  } else if (typeof req.body.favorited !== "boolean") {
+    return res.status(400).send("Favorited parameter must be a boolean");
+  }
+  const result = await favorite(id, req.body.favorited);
+  if (result === "Trip does not exist") {
+    res.status(404);
+  }
+  res.send(result);
+});
 
 module.exports = {
   app,
